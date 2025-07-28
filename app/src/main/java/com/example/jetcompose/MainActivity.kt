@@ -20,6 +20,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.jetcompose.FoodApp.HomeScreen
 import com.example.jetcompose.FoodApp.WelcomeScreen
+import com.example.jetcompose.Halloween.LoginHalloween
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -27,6 +28,19 @@ class MainActivity : ComponentActivity() {
         setContent {
             FoodApp()
         }
+    }
+}
+
+@Composable
+fun Halloween(){
+    val navController = rememberNavController()
+
+    NavHost(navController = navController, startDestination = "login"){
+        composable("login"){
+            LoginHalloween()
+        }
+
+        composable("") {  }
     }
 }
 

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Divider
@@ -37,6 +38,9 @@ import com.example.jetcompose.R
 import com.example.jetcompose.ui.theme.light_gray
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import com.example.jetcompose.ui.theme.light_green
 
 @Composable
@@ -51,12 +55,13 @@ fun LoginHalloween() {
             .padding(horizontal = 25.dp, vertical = 20.dp)
             .background(color = Color.White)
     ) {
+        Spacer(Modifier.height(20.dp))
+
         Row(
             Modifier.fillMaxWidth(),
         ) {
-            Spacer(Modifier.height(10.dp))
-
-            Icon(painter = painterResource(R.drawable.back),
+            Icon(
+                painter = painterResource(R.drawable.back),
                 contentDescription = null,
                 Modifier.size(20.dp),
                 tint = Color(0xFF464646)
@@ -92,7 +97,7 @@ fun LoginHalloween() {
             label = {
                 Text(
                     text = "email ID",
-                    color = light_green
+                    color = light_gray
                 )
             },
             leadingIcon = {
@@ -101,6 +106,7 @@ fun LoginHalloween() {
                     contentDescription = null,
                 )
             },
+            shape = RoundedCornerShape(10.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = Color(0xFFC9C9C9),
                 unfocusedBorderColor = Color(0xFFC9C9C9)
@@ -117,9 +123,10 @@ fun LoginHalloween() {
             label = {
                 Text(
                     text = "Password",
-                    color = light_green
+                    color = light_gray
                 )
             },
+            shape = RoundedCornerShape(10.dp),
             leadingIcon = {
                 Image(
                     painter = painterResource(R.drawable.lock),
@@ -196,12 +203,12 @@ fun LoginHalloween() {
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD0D0D0)),
 
             ) {
-            Box(Modifier.fillMaxWidth()){
+            Box(Modifier.fillMaxWidth()) {
                 Image(
                     painter = painterResource(R.drawable.google),
                     contentDescription = null,
                     Modifier.align(Alignment.CenterStart)
-                    )
+                )
 
 
                 Text(
@@ -215,24 +222,20 @@ fun LoginHalloween() {
 
         Spacer(Modifier.height(25.dp))
 
-        Row(
-            Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.Center
-        ) {
-//            Heritage we seen you around hare before Join Our Covert
+        Text(
+//           text = "Heritage we seen you around hare before",
+            buildAnnotatedString {
+                withStyle(style = SpanStyle(color = light_gray)) {
+                    append("Heritage we seen you around hare before ")
+                }
 
-            Text(
-                text = "Heritage we seen you around hare before",
-                color = light_gray,
-                fontSize = 13.sp
-            )
-
-            Text(
-                text = " Join Our Covert",
-                color = light_green,
-                fontSize = 13.sp
-            )
-        }
+                withStyle(style = SpanStyle(color = light_green, fontWeight = FontWeight.Bold)) {
+                    append("Join Our Covert")
+                }
+            },
+            color = light_gray,
+            fontSize = 13.sp
+        )
 
     }
 }
