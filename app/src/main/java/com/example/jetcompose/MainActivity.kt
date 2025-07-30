@@ -20,13 +20,17 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.jetcompose.FoodApp.HomeScreen
 import com.example.jetcompose.FoodApp.WelcomeScreen
+import com.example.jetcompose.Halloween.ForgetPasswordHalloween
 import com.example.jetcompose.Halloween.LoginHalloween
+import com.example.jetcompose.Halloween.ResetPasswordHalloween
+import com.example.jetcompose.Halloween.SignUpHalloween
+import com.example.jetcompose.News.NewScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            FoodApp()
+            NewScreen()
         }
     }
 }
@@ -37,10 +41,20 @@ fun Halloween(){
 
     NavHost(navController = navController, startDestination = "login"){
         composable("login"){
-            LoginHalloween()
+            LoginHalloween(navController)
         }
 
-        composable("") {  }
+        composable("signup") {
+            SignUpHalloween(navController)
+        }
+
+        composable("forget"){
+            ForgetPasswordHalloween(navController)
+        }
+
+        composable("reset"){
+            ResetPasswordHalloween(navController)
+        }
     }
 }
 

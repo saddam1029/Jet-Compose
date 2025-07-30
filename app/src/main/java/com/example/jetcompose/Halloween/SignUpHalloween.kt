@@ -43,10 +43,11 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
+import androidx.navigation.NavController
 import com.example.jetcompose.ui.theme.light_green
 
 @Composable
-fun SignUpHalloween() {
+fun SignUpHalloween(navController: NavController) {
 
     var email by remember { mutableStateOf("") }
     var name by remember { mutableStateOf("") }
@@ -194,7 +195,9 @@ fun SignUpHalloween() {
         Spacer(Modifier.height(35.dp))
 
         Button(
-            onClick = {},
+            onClick = {
+                navController.navigate("forget")
+            },
             Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(containerColor = light_green)
         ) {
@@ -234,5 +237,5 @@ fun SignUpHalloween() {
 @Preview(showBackground = true)
 @Composable
 fun PreviewSignUp() {
-    SignUpHalloween()
+//    SignUpHalloween()
 }

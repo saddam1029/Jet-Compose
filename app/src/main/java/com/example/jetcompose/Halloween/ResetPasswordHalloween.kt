@@ -38,11 +38,12 @@ import com.example.jetcompose.R
 import com.example.jetcompose.ui.theme.light_gray
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.navigation.NavController
 import com.example.jetcompose.ui.theme.light_green
 
 
 @Composable
-fun ResetPasswordHalloween() {
+fun ResetPasswordHalloween(navController: NavController) {
     var password by remember { mutableStateOf("") }
     var conformPassword by remember { mutableStateOf("") }
 
@@ -156,7 +157,9 @@ fun ResetPasswordHalloween() {
         Spacer(Modifier.height(30.dp))
 
         Button(
-            onClick = {},
+            onClick = {
+                navController.navigate("login")
+            },
             Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(containerColor = light_green)
         ) {
@@ -172,5 +175,5 @@ fun ResetPasswordHalloween() {
 @Composable
 fun PreviewResetPassword() {
 
-    ResetPasswordHalloween()
+//    ResetPasswordHalloween()
 }

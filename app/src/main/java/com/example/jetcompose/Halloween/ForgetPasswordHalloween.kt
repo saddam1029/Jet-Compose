@@ -38,10 +38,12 @@ import com.example.jetcompose.R
 import com.example.jetcompose.ui.theme.light_gray
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.example.jetcompose.ui.theme.light_green
 
 @Composable
-fun ForgetPasswordHalloween() {
+fun ForgetPasswordHalloween(navController: NavController) {
     var email by remember { mutableStateOf("") }
 
     Column(
@@ -66,11 +68,10 @@ fun ForgetPasswordHalloween() {
         Image(
             painter = painterResource(R.drawable.baby_mummy),
             contentDescription = null,
-            contentScale = ContentScale.FillWidth,
+            contentScale = ContentScale.Crop,
             modifier = Modifier
                 .fillMaxWidth()
-                .align(Alignment.CenterHorizontally)
-        )
+                .height(200.dp),)
 
         Spacer(Modifier.height(15.dp))
 
@@ -120,7 +121,9 @@ fun ForgetPasswordHalloween() {
         Spacer(Modifier.height(30.dp))
 
         Button(
-            onClick = {},
+            onClick = {
+                navController.navigate("reset")
+            },
             Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(containerColor = light_green)
         ) {
@@ -137,5 +140,7 @@ fun ForgetPasswordHalloween() {
 @Composable
 fun PreviewForgetPassword() {
 
-    ForgetPasswordHalloween()
+    val navController = rememberNavController()
+
+    ForgetPasswordHalloween(navController)
 }
