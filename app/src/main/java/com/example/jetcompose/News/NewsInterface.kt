@@ -8,7 +8,6 @@ import retrofit2.http.Query
 
 
 // https://newsapi.org/v2/everything?q=bitcoin&apiKey=f48369ff244042c3a85c7d6af5c8378b
-//sBUvIaCyQJZ6lO8zLwF4e8A8Ku0guJTiSoxPV9z6N1aVw2aYAQoE2Z6k
 
 const val BASE_URL = "https://newsapi.org"
 const val KEY = "f48369ff244042c3a85c7d6af5c8378b"

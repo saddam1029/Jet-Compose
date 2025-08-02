@@ -25,12 +25,13 @@ import com.example.jetcompose.Halloween.LoginHalloween
 import com.example.jetcompose.Halloween.ResetPasswordHalloween
 import com.example.jetcompose.Halloween.SignUpHalloween
 import com.example.jetcompose.News.NewScreen
+import com.example.jetcompose.Photo.PhotoScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            NewScreen()
+            PhotoScreen()
         }
     }
 }
