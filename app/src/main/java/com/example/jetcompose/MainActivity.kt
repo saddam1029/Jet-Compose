@@ -15,6 +15,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.Alignment
 import androidx.navigation.NavController
+import androidx.navigation.NavHost
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -26,14 +27,32 @@ import com.example.jetcompose.Halloween.ResetPasswordHalloween
 import com.example.jetcompose.Halloween.SignUpHalloween
 import com.example.jetcompose.News.NewScreen
 import com.example.jetcompose.Photo.PhotoScreen
+import com.example.jetcompose.Room.InsertUser
+import com.example.jetcompose.Room.RoomScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            PhotoScreen()
+            Room()
         }
     }
+}
+
+@Composable
+fun Room(){
+    val navController = rememberNavController()
+
+    NavHost(navController = navController, startDestination = "room"){
+        composable("room") {
+            RoomScreen(navController)
+        }
+
+        composable("insert"){
+            InsertUser(navController)
+        }
+    }
+
 }
 
 @Composable
