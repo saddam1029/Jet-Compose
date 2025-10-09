@@ -19,6 +19,7 @@ import androidx.navigation.NavHost
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.jetcompose.BottomNav.BottomNavigation
 import com.example.jetcompose.FoodApp.HomeScreen
 import com.example.jetcompose.FoodApp.WelcomeScreen
 import com.example.jetcompose.Halloween.ForgetPasswordHalloween
@@ -29,12 +30,13 @@ import com.example.jetcompose.News.NewScreen
 import com.example.jetcompose.Photo.PhotoScreen
 import com.example.jetcompose.Room.InsertUser
 import com.example.jetcompose.Room.RoomScreen
+import com.example.jetcompose.ui.theme.BottomNavi
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            Room()
+            BottomNavi()
         }
     }
 }
@@ -73,7 +75,7 @@ fun Halloween(){
         }
 
         composable("reset"){
-            ResetPasswordHalloween(navController)
+            ResetPasswordHalloween()
         }
     }
 }
@@ -89,7 +91,7 @@ fun FoodApp(){
         }
 
         composable("home") {
-            HomeScreen(navController)
+//            HomeScreen(navController)
         }
 
     }
@@ -99,5 +101,5 @@ fun FoodApp(){
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
-    CounterApp()
+//    BottomNavi()
 }

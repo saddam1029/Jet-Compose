@@ -40,7 +40,9 @@ import androidx.navigation.NavController
 import com.example.jetcompose.R
 
 @Composable
-fun HomeScreen(navController: NavController) {
+fun HomeScreen(
+//    navController: NavController
+) {
 
     var search by remember { mutableStateOf("") }
 
@@ -74,7 +76,7 @@ fun HomeScreen(navController: NavController) {
                     painter = painterResource(R.drawable.shopping_basket),
                     contentDescription = null,
                     modifier = Modifier.size(26.dp).clickable {
-                        navController.navigate("welcome")
+//                        navController.navigate("welcome")
                     }
                 )
 
@@ -255,7 +257,7 @@ data class FoodItem(
 @Preview(showBackground = true)
 @Composable
 fun HomeScreenPreview() {
-//    HomeScreen()
+    HomeScreen()
 
 //    CardItem("saddam","12",R.drawable.food_4)
 }

@@ -43,7 +43,9 @@ import com.example.jetcompose.ui.theme.light_green
 
 
 @Composable
-fun ResetPasswordHalloween(navController: NavController) {
+fun ResetPasswordHalloween(
+//    navController: NavController
+) {
     var password by remember { mutableStateOf("") }
     var conformPassword by remember { mutableStateOf("") }
 
@@ -158,7 +160,7 @@ fun ResetPasswordHalloween(navController: NavController) {
 
         Button(
             onClick = {
-                navController.navigate("login")
+//                navController.navigate("login")
             },
             Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(containerColor = light_green)
@@ -175,5 +177,5 @@ fun ResetPasswordHalloween(navController: NavController) {
 @Composable
 fun PreviewResetPassword() {
 
-//    ResetPasswordHalloween()
+    ResetPasswordHalloween()
 }
