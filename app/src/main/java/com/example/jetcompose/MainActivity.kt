@@ -20,12 +20,32 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.jetcompose.FoodApp.HomeScreen
 import com.example.jetcompose.FoodApp.WelcomeScreen
+import com.example.jetcompose.MoneyConverter.CurrencySelectionScreen
+import com.example.jetcompose.MoneyConverter.MoneyConverterScreen
+import com.example.jetcompose.MoneyConverter.MoneyConverterViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            FoodApp()
+            MoneyConverterApp()
+        }
+    }
+}
+
+@Composable
+fun MoneyConverterApp() {
+    val navController = rememberNavController()
+    val viewModel: MoneyConverterViewModel = viewModel()
+
+    NavHost(navController = navController, startDestination = "money_converter") {
+        composable("money_converter") {
+            MoneyConverterScreen(navController, viewModel)
+        }
+        composable("currency_selection/{type}") { backStackEntry ->
+            val type = backStackEntry.arguments?.getString("type") ?: "from"
+            CurrencySelectionScreen(navController, viewModel, type)
         }
     }
 }
