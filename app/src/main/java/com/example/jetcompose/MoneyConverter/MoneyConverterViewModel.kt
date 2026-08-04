@@ -1,10 +1,15 @@
 package com.example.jetcompose.MoneyConverter
 
+import android.util.Log
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
+
+import retrofit2.HttpException
+import java.io.IOException
+import java.util.Locale
 
 class MoneyConverterViewModel : ViewModel() {
     private val repository = MoneyConverterRepository(RetrofitClient.instance)
@@ -18,7 +23,7 @@ class MoneyConverterViewModel : ViewModel() {
     private val _fromCurrency = mutableStateOf(CurrencyInfo("USD", "United States Dollar"))
     val fromCurrency: State<CurrencyInfo> = _fromCurrency
 
-    private val _toCurrency = mutableStateOf(CurrencyInfo("PKR", "Pakistani Rupee"))
+    private val _toCurrency = mutableStateOf(CurrencyInfo("EUR", "Euro"))
     val toCurrency: State<CurrencyInfo> = _toCurrency
 
     private val _rate = mutableStateOf("")
@@ -77,7 +82,7 @@ class MoneyConverterViewModel : ViewModel() {
                 .onSuccess { response ->
                     val result = response.rates[_toCurrency.value.code]
                     _convertedAmount.value = result?.toString() ?: "Error"
-                    
+
                     // Fetch rate for 1 unit
                     repository.getLatestRates(1.0, _fromCurrency.value.code, _toCurrency.value.code)
                         .onSuccess { rateResponse ->
@@ -86,6 +91,7 @@ class MoneyConverterViewModel : ViewModel() {
                         }
                 }
                 .onFailure {
+                    Log.e("MoneyConverter", "Conversion failed", it)
                     _convertedAmount.value = "Error"
                 }
             _isLoading.value = false
