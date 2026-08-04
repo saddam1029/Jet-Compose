@@ -40,6 +40,7 @@ class MoneyConverterViewModel : ViewModel() {
 
     init {
         fetchCurrencies()
+        fetchRate()
     }
 
     fun onAmountChange(newAmount: String) {
@@ -52,16 +53,18 @@ class MoneyConverterViewModel : ViewModel() {
 
     fun setFromCurrency(currency: CurrencyInfo) {
         _fromCurrency.value = currency
+        fetchRate()
     }
 
     fun setToCurrency(currency: CurrencyInfo) {
         _toCurrency.value = currency
+        fetchRate()
     }
 
     fun refresh() {
         _amount.value = "0"
         _convertedAmount.value = "0.00"
-        _rate.value = ""
+        fetchRate()
     }
 
     private fun fetchCurrencies() {
@@ -69,6 +72,19 @@ class MoneyConverterViewModel : ViewModel() {
             repository.getCurrencies().onSuccess {
                 _currencies.value = it
             }
+        }
+    }
+
+    private fun fetchRate() {
+        viewModelScope.launch {
+            repository.getLatestRates(1.0, _fromCurrency.value.code, _toCurrency.value.code)
+                .onSuccess { rateResponse ->
+                    val oneRate = rateResponse.rates[_toCurrency.value.code]
+                    _rate.value = "1 ${_fromCurrency.value.code} = $oneRate ${_toCurrency.value.code}"
+                }
+                .onFailure {
+                    Log.e("MoneyConverter", "Rate fetch failed", it)
+                }
         }
     }
 

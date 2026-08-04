@@ -13,6 +13,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -99,7 +100,12 @@ fun MoneyConverterScreen(
                 onValueChange = { viewModel.onAmountChange(it) },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(56.dp),
+                    .height(56.dp)
+                    .onFocusChanged { focusState ->
+                        if (focusState.isFocused && amount == "0") {
+                            viewModel.onAmountChange("")
+                        }
+                    },
                 placeholder = { Text("Enter Amount here", color = Color.Gray) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 singleLine = true,
